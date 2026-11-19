@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}Depot Air K9{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Navigasi utama">
+    <a class="brand" href="{{ url_for('cek') if request.endpoint == 'cek' else url_for('beranda') }}">Depot Air K9<span>Voucher isi ulang</span></a>
+    {% if request.endpoint != 'cek' %}<div class="links">
+      <a href="{{ url_for('admin_daftar') if admin else url_for('masuk') }}"{% if request.endpoint in ('masuk', 'admin_daftar', 'admin_terbit', 'admin_audit', 'admin_simulasi') %} aria-current="true"{% endif %}>Admin</a>
+      <a href="{{ url_for('tebus') }}"{% if request.endpoint == 'tebus' %} aria-current="true"{% endif %}>Petugas</a>
+    </div>{% endif %}
+  </nav>
+  <hr class="line">
+  {% if admin and request.endpoint != 'cek' %}
+  <div class="sub">
+    <a href="{{ url_for('admin_daftar') }}"{% if request.endpoint == 'admin_daftar' %} aria-current="true"{% endif %}>Daftar voucher</a>
+    <a href="{{ url_for('admin_terbit') }}"{% if request.endpoint == 'admin_terbit' %} aria-current="true"{% endif %}>Terbitkan</a>
+    <a href="{{ url_for('admin_audit') }}"{% if request.endpoint == 'admin_audit' %} aria-current="true"{% endif %}>Catatan audit</a>
+    <a href="{{ url_for('admin_simulasi') }}"{% if request.endpoint == 'admin_simulasi' %} aria-current="true"{% endif %}>Simulasi uji</a>
+    <form method="post" action="{{ url_for('keluar') }}" class="out">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button>Keluar</button>
+    </form>
+  </div>
+  {% endif %}
+  <main>
+    {% for pesan in get_flashed_messages() %}<p class="note">{{ pesan }}</p>{% endfor %}
+    {% block isi %}{% endblock %}
+  </main>
+  <hr class="line">
+  <footer>Proyek akhir semester Kriptografi · Kelompok 9 · Transaksi Digital Aman</footer>
+</div>
+</body>
+</html>

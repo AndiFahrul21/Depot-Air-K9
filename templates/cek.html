@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block judul %}Cek voucher · Depot Air K9{% endblock %}
+{% block isi %}
+<h1>Cek voucher</h1>
+<p class="pagelead">Masukkan kode voucher untuk melihat nominal, masa berlaku, dan statusnya. Penebusan dilakukan oleh petugas di depot.</p>
+<div class="grid" style="max-width:640px">
+  <form method="post" class="card" style="max-width:none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Kode voucher<textarea name="token" placeholder="Tempel kode voucher di sini" required>{{ token }}</textarea></label>
+    <button class="btn primary">Cek voucher</button>
+  </form>
+  {% if gagal %}
+  <div class="result fail"><b>Kode voucher tidak valid</b><p>{{ gagal }}</p></div>
+  {% elif voucher %}
+  <div class="card grid">
+    <div class="two">
+      <dl class="kv">
+        <dt>Nominal</dt><dd>{{ voucher.nominal_liter }} liter</dd>
+        <dt>Berlaku sampai</dt><dd>{{ voucher.expiry_at | waktu }}</dd>
+        <dt>Status</dt><dd><span class="pill p-{{ status }}">{{ label_status[status] }}</span></dd>
+        <dt>Voucher</dt><dd class="mono">{{ voucher.voucher_id | pendek(12) }}</dd>
+      </dl>
+      <div class="qr"><img src="{{ qr }}" alt="Kode QR voucher" width="150" height="150"></div>
+    </div>
+    <p class="hint" style="margin:0">{{ pesan }} Halaman ini hanya memeriksa dan tidak mengubah status voucher.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block judul %}Penebusan voucher · Depot Air K9{% endblock %}
+{% block isi %}
+<h1>Penebusan voucher</h1>
+<p class="pagelead">Kode voucher diperiksa tiga tahap (struktur, HMAC, skema), lalu status diubah dalam satu transaksi atomik. Setiap hasil dicatat di catatan audit.</p>
+<div class="grid" style="max-width:640px">
+  <form method="post" class="card" style="max-width:none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Kode voucher<textarea name="token" placeholder="Tempel kode voucher di sini" required>{{ token }}</textarea></label>
+    <label>Nominal (liter)
+      <input name="nominal" type="number" min="1" step="1" value="{{ nominal }}" placeholder="Terisi otomatis dari kode voucher">
+      <small>Terbaca otomatis dari kode voucher. Biarkan apa adanya: bila nominal diubah, kode dianggap dimodifikasi dan penebusan ditolak.</small>
+    </label>
+    <label>Nama petugas<input name="petugas" value="{{ petugas }}" maxlength="40" required><small>Label untuk pencatatan, bukan bukti identitas.</small></label>
+    {% if galat %}<p class="hint" style="color:var(--red)">{{ galat }}</p>{% endif %}
+    <button class="btn primary">Tebus voucher</button>
+  </form>
+  {% if hasil %}
+  <div class="result {{ 'ok' if hasil.ok else 'fail' }}">
+    <b>{% if hasil.ok %}Berhasil · {{ hasil.nominal }} liter{% else %}Ditolak{% endif %}</b>
+    <p>{{ hasil.pesan }}</p>
+    {% if hasil.keterangan %}<p>{{ hasil.keterangan }}</p>{% endif %}
+    <dl class="kv" style="margin-top:10px"><dt>Hasil</dt><dd>{{ hasil.label }}</dd><dt>Sidik jari</dt><dd class="mono">{{ hasil.sidik }}</dd></dl>
+  </div>
+  {% endif %}
+</div>
+<script>
+(function () {
+  var kotak = document.querySelector('textarea[name=token]');
+  var nominal = document.querySelector('input[name=nominal]');
+  function baca() {
+    var bagian = kotak.value.trim().split('.')[0];
+    try {
+      var b = bagian.replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) { b += '='; }
+      var byte = Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+      var isi = JSON.parse(new TextDecoder().decode(byte));
+      nominal.value = (typeof isi.nominal_liter === 'number') ? isi.nominal_liter : '';
+    } catch (e) {
+      nominal.value = '';
+    }
+  }
+  kotak.addEventListener('input', baca);
+  kotak.addEventListener('change', baca);
+})();
+</script>
+{% endblock %}

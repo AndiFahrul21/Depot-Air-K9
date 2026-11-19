@@ -1,0 +1,8 @@
+.env
+venv/
+__pycache__/
+*.pyc
+voucher.db
+voucher.db-*
+.pytest_cache/
+contoh_token.txt

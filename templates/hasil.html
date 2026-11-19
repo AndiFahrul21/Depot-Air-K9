@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block judul %}Hasil penerbitan · Depot Air K9{% endblock %}
+{% block isi %}
+<h1>Voucher berhasil diterbitkan</h1>
+<p class="pagelead">Kode voucher hanya tampil di halaman ini. Basis data hanya menyimpan sidik jari SHA-256 dari kode tersebut.</p>
+<div class="card grid">
+  <div class="two">
+    <div class="grid">
+      <div><small class="hint">Kode voucher</small><div class="token" id="kode">{{ token }}</div></div>
+      <div class="row"><button class="btn sm" type="button" onclick="navigator.clipboard.writeText(document.getElementById('kode').textContent).then(function(){document.getElementById('salin').textContent='Tersalin'})">Salin kode</button><span class="hint" id="salin"></span></div>
+      <dl class="kv"><dt>Sidik jari</dt><dd class="mono">{{ sidik }}</dd></dl>
+    </div>
+    <div class="qr"><img src="{{ qr }}" alt="Kode QR voucher" width="180" height="180"></div>
+  </div>
+  <div>
+    <small class="hint">Isi voucher (5 bidang, JSON kanonis)</small>
+    <dl class="kv">
+      <dt>ID voucher</dt><dd class="mono">{{ payload.voucher_id }}</dd>
+      <dt>Nominal (liter)</dt><dd>{{ payload.nominal_liter }}</dd>
+      <dt>Waktu terbit</dt><dd>{{ payload.issued_at }} ({{ payload.issued_at | waktu }})</dd>
+      <dt>Berlaku sampai</dt><dd>{{ payload.expiry_at }} ({{ payload.expiry_at | waktu }})</dd>
+      <dt>Penerbit</dt><dd>{{ payload.issuer }}</dd>
+    </dl>
+  </div>
+  <div class="row"><a class="btn primary" href="{{ url_for('admin_terbit') }}">Terbitkan lagi</a><a class="btn" href="{{ url_for('admin_daftar') }}">Ke daftar voucher</a></div>
+</div>
+{% endblock %}

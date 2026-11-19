@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block judul %}Daftar voucher · Depot Air K9{% endblock %}
+{% block isi %}
+<h1>Daftar voucher</h1>
+<p class="pagelead">Status kedaluwarsa disinkronkan saat halaman ini dibuka. Pembatalan hanya untuk voucher yang masih berlaku.</p>
+<div class="grid stats">
+  {% for kode in ('issued', 'redeemed', 'expired', 'revoked') %}
+  <div class="stat"><small>{{ label_status[kode] }}</small><b>{{ hitung[kode] }}</b></div>
+  {% endfor %}
+</div>
+<div class="scroll">
+<table>
+  <thead><tr><th>ID</th><th>Nominal</th><th>Terbit</th><th>Kedaluwarsa</th><th>Status</th><th>Ditebus oleh</th><th></th></tr></thead>
+  <tbody>
+  {% for v in vouchers %}
+  <tr>
+    <td class="mono">{{ v.voucher_id | pendek(8) }}</td>
+    <td class="num">{{ v.nominal_liter }} L</td>
+    <td>{{ v.issued_at | waktu }}</td>
+    <td>{{ v.expiry_at | waktu }}</td>
+    <td><span class="pill p-{{ v.status }}">{{ label_status[v.status] }}</span></td>
+    <td>{{ v.redeemed_by or '—' }}</td>
+    <td>
+      {% if v.status == 'issued' %}
+      <form method="post" action="{{ url_for('admin_revoke', voucher_id=v.voucher_id) }}" onsubmit="return confirm('Yakin membatalkan voucher ini?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn sm">Batalkan</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="hint">Belum ada voucher.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

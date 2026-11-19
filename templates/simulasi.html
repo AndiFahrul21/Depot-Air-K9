@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block judul %}Simulasi pengujian · Depot Air K9{% endblock %}
+{% block isi %}
+<h1>Simulasi pengujian</h1>
+<p class="pagelead">Tiga skenario wajib dari panduan, dijalankan lewat fungsi yang sama dengan penerbitan dan penebusan biasa. Setiap skenario membuat voucher uji baru dan mencatat kejadiannya di catatan audit.</p>
+<div class="simgrid">
+  {% set kartu = [
+    (1, '1. Tebus voucher valid', 'Terbitkan voucher 10 L, lalu tebus sekali.',
+        ['Terbit voucher baru', 'Tebus dengan kode voucher asli', 'Harapan: penebusan berhasil']),
+    (2, '2. Nominal dimodifikasi', 'Ubah nominal di isi kode voucher tanpa menghitung ulang HMAC.',
+        ['Terbit voucher 10 L', 'Ubah nominal menjadi 1000 L', 'Harapan: ditolak, HMAC tidak cocok']),
+    (3, '3. Penebusan ganda', 'Lima permintaan tebus dengan kode voucher yang sama dikirim bersamaan.',
+        ['Terbit voucher 10 L', '5 permintaan bersamaan', 'Harapan: 1 berhasil, 4 ditolak karena sudah ditebus'])] %}
+  {% for n, judul, deskripsi, langkah in kartu %}
+  <div class="card sim">
+    <h3>{{ judul }}</h3>
+    <p>{{ deskripsi }}</p>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="skenario" value="{{ n }}">
+      <button class="btn primary">Jalankan</button>
+    </form>
+    {% if n in hasil %}
+    <span class="pill {{ 'p-ok' if hasil[n].lulus else 'p-fail' }}" style="width:max-content">{{ 'LULUS' if hasil[n].lulus else 'GAGAL' }}</span>
+    <ul class="steplist">{% for baris in hasil[n].baris %}<li>{{ baris }}</li>{% endfor %}</ul>
+    {% else %}
+    <ul class="steplist">{% for baris in langkah %}<li>{{ baris }}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

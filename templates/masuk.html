@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block judul %}Masuk admin · Depot Air K9{% endblock %}
+{% block isi %}
+<h1>Masuk admin</h1>
+<p class="pagelead">Halaman ini khusus admin penerbit. Masukkan nama pengguna dan kata sandi untuk melanjutkan.</p>
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nama pengguna<input name="username" autocomplete="username" required></label>
+  <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
+  {% if galat %}<p class="hint" style="color:var(--red)">{{ galat }}</p>{% endif %}
+  <button class="btn primary">Masuk</button>
+</form>
+{% endblock %}

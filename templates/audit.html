@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block judul %}Catatan audit · Depot Air K9{% endblock %}
+{% block isi %}
+<h1>Catatan audit</h1>
+<p class="pagelead">Riwayat seluruh kejadian pada voucher. Kode voucher utuh tidak pernah dicatat, hanya sidik jarinya. Nama petugas hanya label, bukan bukti identitas.</p>
+<form method="get" class="row" style="margin-bottom:12px;max-width:none">
+  <label style="grid-auto-flow:column;align-items:center;gap:8px">Aksi
+    <select name="aksi" style="width:auto" onchange="this.form.submit()">
+      <option value="">Semua ({{ total }})</option>
+      {% for kode, teks in label_aksi.items() %}<option value="{{ kode }}"{% if kode == aksi %} selected{% endif %}>{{ teks }}</option>{% endfor %}
+    </select>
+  </label>
+  <noscript><button class="btn sm">Terapkan</button></noscript>
+</form>
+<div class="scroll">
+<table>
+  <thead><tr><th>Waktu</th><th>Pelaku</th><th>Aksi</th><th>Voucher</th><th>Sidik jari</th><th>Detail</th></tr></thead>
+  <tbody>
+  {% for l in logs %}
+  <tr>
+    <td>{{ l.timestamp | waktu }}</td>
+    <td>{{ l.actor }}</td>
+    <td><span class="pill {{ l.action | kelas_aksi }}">{{ label_aksi.get(l.action, l.action) }}</span></td>
+    <td class="mono">{{ (l.voucher_id | pendek(8)) if l.voucher_id else '—' }}</td>
+    <td class="mono">{{ l.token_fingerprint | pendek(10) }}</td>
+    <td>{{ l.details }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="hint">Belum ada catatan.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
