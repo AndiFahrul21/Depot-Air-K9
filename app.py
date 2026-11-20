@@ -213,6 +213,7 @@ def bersihkan_nama(teks):
 
 @app.route("/tebus", methods=["GET", "POST"])
 def tebus():
+    session.pop("admin", None)
     if request.method == "GET":
         return render_template("tebus.html", token="", petugas="")
     token = request.form.get("token", "").strip()

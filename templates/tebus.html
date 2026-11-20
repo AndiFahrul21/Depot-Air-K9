@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block judul %}Penebusan voucher · Depot Air K9{% endblock %}
 {% block isi %}
+<div style="margin-bottom: 20px;">
+  <a href="{{ url_for('beranda') }}" class="btn sm">Kembali ke Halaman Awal</a>
+</div>
 <h1>Penebusan voucher</h1>
 <p class="pagelead">Kode voucher diperiksa tiga tahap (struktur, HMAC, skema), lalu status diubah dalam satu transaksi atomik. Setiap hasil dicatat di catatan audit.</p>
 <div class="grid" style="max-width:640px">
@@ -13,7 +16,10 @@
     </label>
     <label>Nama petugas<input name="petugas" value="{{ petugas }}" maxlength="40" required><small>Label untuk pencatatan, bukan bukti identitas.</small></label>
     {% if galat %}<p class="hint" style="color:var(--red)">{{ galat }}</p>{% endif %}
-    <button class="btn primary">Tebus voucher</button>
+    <div class="row">
+      <button class="btn primary">Tebus voucher</button>
+      <a href="{{ url_for('beranda') }}" class="btn">Kembali ke Halaman Awal</a>
+    </div>
   </form>
   {% if hasil %}
   <div class="result {{ 'ok' if hasil.ok else 'fail' }}">

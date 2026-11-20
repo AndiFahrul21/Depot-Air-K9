@@ -1,45 +1,186 @@
 {% extends "base.html" %}
 {% block isi %}
 <header class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">Voucher digital sekali pakai</p>
-      <h1>Voucher air isi ulang yang tidak bisa dipalsukan dan tidak bisa dipakai dua kali</h1>
-      <p class="lead">Admin menerbitkan voucher bernominal liter. Petugas di depot menebusnya. Sistem memeriksa keaslian setiap kode voucher dan menolak penebusan kedua.</p>
-      <div class="cta"><a class="btn primary" href="{{ url_for('admin_daftar') if admin else url_for('masuk') }}">Masuk sebagai admin</a><a class="btn" href="{{ url_for('tebus') }}">Buka halaman penebusan</a></div>
-      <div class="facts" aria-label="Ringkasan teknis"><span>HMAC-SHA256</span><span>Penebusan atomik</span><span>Catatan berbasis sidik jari</span></div>
+  <div class="hero-text">
+    <p class="eyebrow">Voucher digital sekali pakai</p>
+    <h1>Voucher air isi ulang yang tidak bisa dipalsukan</h1>
+    <p class="lead">Admin menerbitkan voucher bernominal liter. Petugas di depot menebusnya. Sistem memeriksa keaslian setiap kode voucher dan menolak penebusan kedua.</p>
+    <div class="cta">
+      <a class="btn primary" href="{{ url_for('admin_daftar') if admin else url_for('masuk') }}">Masuk sebagai admin</a>
+      <a class="btn" href="{{ url_for('tebus') }}">Buka halaman penebusan</a>
     </div>
-    <svg class="waves" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="ng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="560" y2="0"><stop offset="0" stop-color="#2DFFB2"/><stop offset=".6" stop-color="#2DFFB2"/><stop offset="1" stop-color="#14B885"/></linearGradient>
-        <g id="wv" fill="none" stroke-linecap="round">
-          <path d="M0 120 C90 60 170 180 280 120 S470 60 560 120" opacity=".95"/>
-          <path d="M0 190 C90 130 170 250 280 190 S470 130 560 190" opacity=".75"/>
-          <path d="M0 260 C90 200 170 320 280 260 S470 200 560 260" opacity=".55"/>
-          <path d="M0 330 C90 270 170 390 280 330 S470 270 560 330" opacity=".35"/>
+    <div class="facts" aria-label="Ringkasan teknis">
+      <span>HMAC-SHA256</span>
+      <span>Penebusan atomik</span>
+      <span>Audit log SHA-256</span>
+      <span>Anti double-spend</span>
+    </div>
+  </div>
+
+  <!-- Hero visual: animated water drop + floating bubbles canvas -->
+  <div class="hero-visual" aria-hidden="true">
+    <div class="water-drop-wrap">
+      <!-- Orbital decoration rings -->
+      <div class="orbital-ring ring-1"></div>
+      <div class="orbital-ring ring-2"></div>
+
+      <!-- Water drop SVG -->
+      <svg class="water-drop-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#38BDF8" stop-opacity=".9"/>
+            <stop offset="60%"  stop-color="#087FC3" stop-opacity=".8"/>
+            <stop offset="100%" stop-color="#20C5B5" stop-opacity=".7"/>
+          </linearGradient>
+          <linearGradient id="dg2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#38BDF8" stop-opacity=".3"/>
+            <stop offset="100%" stop-color="#087FC3" stop-opacity=".1"/>
+          </linearGradient>
+          <linearGradient id="wg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#087FC3" stop-opacity=".5"/>
+            <stop offset="50%"  stop-color="#38BDF8" stop-opacity=".6"/>
+            <stop offset="100%" stop-color="#20C5B5" stop-opacity=".5"/>
+          </linearGradient>
+          <clipPath id="drop-clip">
+            <path d="M100 18 C100 18 164 102 164 150 C164 185.9 135.3 212 100 212 C64.7 212 36 185.9 36 150 C36 102 100 18 100 18Z"/>
+          </clipPath>
+          <filter id="drop-shadow">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+            <feOffset dx="0" dy="8"/>
+            <feComposite in2="SourceGraphic"/>
+          </filter>
+        </defs>
+
+        <!-- Drop body fill (subtle) -->
+        <path d="M100 18 C100 18 164 102 164 150 C164 185.9 135.3 212 100 212 C64.7 212 36 185.9 36 150 C36 102 100 18 100 18Z"
+              fill="url(#dg2)"/>
+
+        <!-- Animated water fill inside the drop -->
+        <g clip-path="url(#drop-clip)">
+          <path class="wave-a"
+                d="M-30 165 Q35 148 100 165 Q165 182 230 165 L230 240 L-30 240Z"
+                fill="url(#wg)" opacity=".55"/>
+          <path class="wave-b"
+                d="M-30 155 Q35 138 100 155 Q165 172 230 155 L230 240 L-30 240Z"
+                fill="url(#wg)" opacity=".35"/>
+          <path class="wave-a"
+                d="M-30 175 Q35 160 100 175 Q165 190 230 175 L230 240 L-30 240Z"
+                fill="rgba(32,197,181,.2)"/>
         </g>
-      </defs>
-      <g stroke="url(#ng)"><use href="#wv" stroke-width="9" opacity=".13"/><use href="#wv" stroke-width="2"/></g>
-    </svg>
-  </header>
-  <section class="sect" aria-labelledby="cara"><h2 id="cara">Cara kerja</h2><p class="subt">Satu voucher melewati empat tahap, dari diterbitkan sampai ditebus.</p>
-    <ol class="steps">
-      <li><span class="n">1 · ADMIN</span><b>Terbitkan voucher</b><span>Admin mengisi nominal dan masa berlaku. Sistem membuat kode voucher dan kode QR.</span></li>
-      <li><span class="n">2 · ADMIN → PELANGGAN</span><b>Bagikan kode voucher</b><span>Kode atau QR diberikan ke pelanggan di luar sistem. Kode hanya tampil sekali.</span></li>
-      <li><span class="n">3 · PELANGGAN</span><b>Tunjukkan ke petugas</b><span>Pelanggan membawa kode voucher ke depot dan boleh mengeceknya lebih dulu di halaman cek voucher.</span></li>
-      <li><span class="n">4 · PETUGAS</span><b>Tebus voucher</b><span>Petugas memasukkan kode voucher. Bila sah dan belum dipakai, status berubah menjadi ditebus dan pemakaian berikutnya ditolak.</span></li>
-    </ol></section>
-  <section class="sect" aria-labelledby="peran"><h2 id="peran">Siapa melakukan apa</h2><p class="subt">Tiga peran, masing-masing dengan tugas yang terpisah.</p>
-    <div class="cards">
-      <div class="card"><h3>Admin penerbit</h3><p>Perlu masuk akun.</p><ul><li>Menerbitkan voucher</li><li>Membatalkan voucher</li><li>Melihat daftar voucher dan catatan audit</li><li>Menjalankan simulasi uji</li></ul></div>
-      <div class="card"><h3>Petugas penebusan</h3><p>Tanpa masuk akun.</p><ul><li>Memasukkan kode voucher dan nama petugas</li><li>Melihat hasil penebusan</li><li>Mengetahui alasan bila ditolak</li></ul></div>
-      <div class="card"><h3>Pelanggan</h3><p>Halaman terpisah, tanpa masuk akun.</p><ul><li>Memasukkan kode voucher untuk melihat voucher</li><li>Melihat nominal, masa berlaku, dan QR</li><li>Tidak mengubah status voucher</li></ul></div>
-    </div></section>
-  <section class="sect" aria-labelledby="aman"><h2 id="aman">Bagaimana voucher diamankan</h2><p class="subt">Keamanan datang dari kriptografi dan transaksi basis data, bukan dari kerahasiaan kode voucher saja.</p>
-    <div class="sec">
-      <div><h3>Anti pemalsuan</h3><p>Setiap kode voucher ditandatangani dengan HMAC-SHA256 memakai kunci rahasia di server. Mengubah nominal atau masa berlaku membuat tanda tangan tidak cocok.</p></div>
-      <div><h3>Anti pemakaian ganda</h3><p>Penebusan adalah satu transaksi atomik yang hanya berhasil bila status masih aktif dan belum kedaluwarsa. Permintaan bersamaan hanya satu yang lolos.</p></div>
-      <div><h3>Jejak yang bisa diaudit</h3><p>Setiap penerbitan, penebusan, penolakan, pembatalan, dan kedaluwarsa tercatat. Yang disimpan hanya sidik jari SHA-256, bukan kode voucher utuh.</p></div>
-    </div></section>
-  <section class="sect" aria-labelledby="catatan"><h2 id="catatan">Catatan penggunaan</h2>
-    <div class="notes"><b>Batasan sistem</b><ul><li>Sistem tidak menangani pembayaran riil.</li><li>Nama petugas hanya label pencatatan, bukan bukti identitas.</li></ul></div></section>
+
+        <!-- Drop outline -->
+        <path d="M100 18 C100 18 164 102 164 150 C164 185.9 135.3 212 100 212 C64.7 212 36 185.9 36 150 C36 102 100 18 100 18Z"
+              stroke="url(#dg)" stroke-width="1.5" fill="none"/>
+
+        <!-- Highlight specular -->
+        <ellipse cx="76" cy="108" rx="8" ry="22"
+                 fill="rgba(255,255,255,.18)"
+                 transform="rotate(-18 76 108)"/>
+        <ellipse cx="70" cy="90" rx="3" ry="8"
+                 fill="rgba(255,255,255,.12)"
+                 transform="rotate(-18 70 90)"/>
+
+        <!-- Small accent bubbles inside -->
+        <circle cx="130" cy="170" r="4" fill="rgba(56,189,248,.25)" stroke="rgba(56,189,248,.4)" stroke-width="1"/>
+        <circle cx="118" cy="185" r="2.5" fill="rgba(32,197,181,.3)" stroke="rgba(32,197,181,.4)" stroke-width="1"/>
+        <circle cx="75"  cy="178" r="3" fill="rgba(56,189,248,.2)" stroke="rgba(56,189,248,.35)" stroke-width="1"/>
+      </svg>
+
+      <!-- Floating bubbles canvas -->
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </div>
+</header>
+
+<section class="sect" aria-labelledby="cara">
+  <h2 id="cara">Cara kerja</h2>
+  <p class="subt">Satu voucher melewati empat tahap, dari diterbitkan sampai ditebus.</p>
+  <ol class="steps">
+    <li>
+      <span class="n">01</span>
+      <b>Terbitkan voucher</b>
+      <span>Admin mengisi nominal dan masa berlaku. Sistem membuat kode voucher dan kode QR.</span>
+    </li>
+    <li>
+      <span class="n">02</span>
+      <b>Bagikan kode voucher</b>
+      <span>Kode atau QR diberikan ke pelanggan di luar sistem. Kode hanya tampil sekali.</span>
+    </li>
+    <li>
+      <span class="n">03</span>
+      <b>Tunjukkan ke petugas</b>
+      <span>Pelanggan membawa kode voucher ke depot dan boleh mengeceknya lebih dulu.</span>
+    </li>
+    <li>
+      <span class="n">04</span>
+      <b>Tebus voucher</b>
+      <span>Petugas memasukkan kode. Bila sah dan belum dipakai, status berubah menjadi ditebus.</span>
+    </li>
+  </ol>
+</section>
+
+<section class="sect" aria-labelledby="peran">
+  <h2 id="peran">Siapa melakukan apa</h2>
+  <p class="subt">Tiga peran, masing-masing dengan tugas yang terpisah.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Admin penerbit</h3>
+      <p>Perlu masuk akun.</p>
+      <ul>
+        <li>Menerbitkan voucher</li>
+        <li>Membatalkan voucher</li>
+        <li>Melihat daftar voucher dan catatan audit</li>
+        <li>Menjalankan simulasi uji</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Petugas penebusan</h3>
+      <p>Tanpa masuk akun.</p>
+      <ul>
+        <li>Memasukkan kode voucher dan nama petugas</li>
+        <li>Melihat hasil penebusan</li>
+        <li>Mengetahui alasan bila ditolak</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pelanggan</h3>
+      <p>Halaman terpisah, tanpa masuk akun.</p>
+      <ul>
+        <li>Memasukkan kode voucher untuk melihat info voucher</li>
+        <li>Melihat nominal, masa berlaku, dan QR</li>
+        <li>Tidak mengubah status voucher</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sect" aria-labelledby="aman">
+  <h2 id="aman">Bagaimana voucher diamankan</h2>
+  <p class="subt">Keamanan datang dari kriptografi dan transaksi basis data, bukan dari kerahasiaan kode voucher saja.</p>
+  <div class="sec">
+    <div>
+      <h3>Anti pemalsuan</h3>
+      <p>Setiap kode voucher ditandatangani dengan HMAC-SHA256 memakai kunci rahasia di server. Mengubah nominal atau masa berlaku membuat tanda tangan tidak cocok.</p>
+    </div>
+    <div>
+      <h3>Anti pemakaian ganda</h3>
+      <p>Penebusan adalah satu transaksi atomik yang hanya berhasil bila status masih aktif dan belum kedaluwarsa. Permintaan bersamaan hanya satu yang lolos.</p>
+    </div>
+    <div>
+      <h3>Jejak yang bisa diaudit</h3>
+      <p>Setiap penerbitan, penebusan, penolakan, pembatalan, dan kedaluwarsa tercatat. Yang disimpan hanya sidik jari SHA-256, bukan kode voucher utuh.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" aria-labelledby="catatan">
+  <h2 id="catatan">Catatan penggunaan</h2>
+  <div class="notes">
+    <b>Batasan sistem</b>
+    <ul>
+      <li>Sistem tidak menangani pembayaran riil.</li>
+      <li>Nama petugas hanya label pencatatan, bukan bukti identitas.</li>
+    </ul>
+  </div>
+</section>
 {% endblock %}
