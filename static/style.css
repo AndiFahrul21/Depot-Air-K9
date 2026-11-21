@@ -455,6 +455,17 @@ p {
 }
 
 /* ── 14. Stats (bento) ─────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .stat {
   position: relative;
   background: var(--glass);
