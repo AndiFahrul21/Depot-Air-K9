@@ -1,0 +1,14 @@
+{# Pilihan memasukkan kode lewat QR: kamera langsung atau unggah gambar. Isi kotak target otomatis. #}
+<div class="scan" data-scanner data-target="{{ target }}">
+  <div class="scan-bar">
+    <button type="button" class="btn sm" data-aksi="kamera">Scan dengan kamera</button>
+    <button type="button" class="btn sm" data-aksi="berkas">Unggah gambar QR</button>
+    <input type="file" accept="image/*" hidden>
+  </div>
+  <div class="scan-panel" hidden>
+    <video muted playsinline></video>
+    <div class="scan-frame" aria-hidden="true"></div>
+    <button type="button" class="btn sm" data-aksi="tutup">Tutup kamera</button>
+  </div>
+  <p class="scan-info" role="status" aria-live="polite"></p>
+</div>

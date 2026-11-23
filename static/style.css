@@ -1605,4 +1605,24 @@ footer a:hover {
     opacity: 1 !important;
     transform: none !important;
   }
+
+  /* ---------- pemindai QR (kamera / unggah gambar) ---------- */
+.scan { margin: 4px 0 14px; }
+.scan-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.scan-panel { position: relative; margin-top: 12px; max-width: 360px; }
+.scan-panel[hidden], .scan [hidden] { display: none !important; }
+.scan-panel video {
+  display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: var(--r-md); border: 1px solid var(--border-hi); background: #000;
+}
+.scan-frame {
+  position: absolute; left: 12%; right: 12%; top: 12%; aspect-ratio: 1 / 1;
+  border: 2px solid var(--accent-hi); border-radius: var(--r-md);
+  box-shadow: 0 0 0 9999px rgba(6,15,26,.35); pointer-events: none;
+}
+.scan-panel .btn { margin-top: 10px; }
+.scan-info { margin: 8px 0 0; font-size: .85rem; color: var(--muted); min-height: 1.2em; }
+.scan-info.ok { color: var(--ok); }
+.scan-info.fail { color: var(--fail); }
+
 }

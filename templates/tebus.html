@@ -9,7 +9,8 @@
 <div class="grid" style="max-width:640px">
   <form method="post" class="card" style="max-width:none">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <label>Kode voucher<textarea name="token" placeholder="Tempel kode voucher di sini" required>{{ token }}</textarea></label>
+    <label>Kode voucher<textarea name="token" placeholder="Tempel kode voucher, atau scan / unggah gambar QR di bawah" required>{{ token }}</textarea></label>
+    {% with target="textarea[name=token]" %}{% include "_pemindai.html" %}{% endwith %}
     <label>Nominal (liter)
       <input name="nominal" type="number" min="1" step="1" value="{{ nominal }}" placeholder="Terisi otomatis dari kode voucher">
       <small>Terbaca otomatis dari kode voucher. Biarkan apa adanya: bila nominal diubah, kode dianggap dimodifikasi dan penebusan ditolak.</small>
@@ -50,4 +51,6 @@
   kotak.addEventListener('change', baca);
 })();
 </script>
+<script src="{{ url_for('static', filename='jsQR.js') }}"></script>
+<script src="{{ url_for('static', filename='scanner.js') }}"></script>
 {% endblock %}
